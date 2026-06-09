@@ -2,19 +2,18 @@ import http from 'node:http'
 import { getDataFromDB } from './database/db.js'
 import { sendJSONResponse } from './utils/sendJSONResponse.js'
 import { parseDestinationData } from './utils/parseDestinationData.js'
+import { getDataByQueryParams } from './utils/getDataByQueryParams.js'
+
 
 const server = http.createServer(async (req, res) => {
   const destinations = await getDataFromDB()
 
   const urlObj = new URL(req.url, `http://${req.headers.host}`);
   const queryObj = Object.fromEntries(urlObj.searchParams);
-  // console.log(urlObj)
   
   if(urlObj.pathname === '/api' && req.method === 'GET'){
-    console.log(queryObj);
-    // res.writeHead(200, {'Content-Type': 'application/json'})
-    // res.end(JSON.stringify(destinations))
-    sendJSONResponse(res, 200, destinations);
+    const filteredDestinations = getDataByQueryParams(destinations, queryObj);
+    sendJSONResponse(res, 200, filteredDestinations);
   } else if (req.url.startsWith('/api/continent/') && req.method === 'GET'){
       const destination = parseDestinationData(req, destinations, 'continent');
       if(destination.length === 0){
