@@ -11,8 +11,13 @@ export const getDataByQueryParams = (destinations, queryObj) => {
     if(queryObj.is_open_to_public){
       filteredDestinations = filteredDestinations.filter(destination => String(destination.is_open_to_public) === queryObj.is_open_to_public);
     }
+  } else if(Object.keys(queryObj).length === 0){
+    filteredDestinations = destinations;
   } else {
-    filteredDestinations = [];
+    filteredDestinations = { error: 'not found',message: 'Invalid query parameters' };
+  }
+  if(filteredDestinations.length === 0){
+    filteredDestinations = { error: 'not found',message: 'No data available for current search criteria' };
   }
   return filteredDestinations;
 }

@@ -12,8 +12,8 @@ const server = http.createServer(async (req, res) => {
   const queryObj = Object.fromEntries(urlObj.searchParams);
   
   if(urlObj.pathname === '/api' && req.method === 'GET'){
-    const filteredDestinations = getDataByQueryParams(destinations, queryObj);
-    sendJSONResponse(res, 200, filteredDestinations);
+    let responseObj = getDataByQueryParams(destinations, queryObj);
+    sendJSONResponse(res, 200, responseObj);
   } else if (req.url.startsWith('/api/continent/') && req.method === 'GET'){
       const destination = parseDestinationData(req, destinations, 'continent');
       if(destination.length === 0){
